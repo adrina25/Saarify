@@ -41,3 +41,6 @@ class Settings(BaseSettings):
     @property
     def wispr_configured(self) -> bool:
         return bool(self.wispr_api_key.strip())
+
+settings = Settings()
+
