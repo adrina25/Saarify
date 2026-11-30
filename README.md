@@ -42,6 +42,15 @@ Open `http://localhost:8000` in your browser.
 
 ---
 
+## Deploy a Live Demo on Render
+
+1. Sign in to [Render](https://render.com/) and choose **New → Blueprint**.
+2. Connect `https://github.com/adrina25/Saarify`; Render reads the included `render.yaml` and Dockerfile.
+3. Deploy the `saarify` web service. Once the deploy is healthy, Render shows its public `onrender.com` URL.
+4. To enable live providers, add `XAI_API_KEY`, `GEMINI_API_KEY`, and `SARVAM_API_KEY` in the Render service's Environment settings, then redeploy. Never put real keys in GitHub.
+
+The app starts without API keys in clearly labelled Sample Demo mode. Render's free web service may spin down after 15 minutes without traffic, so the first visit after idle can take about a minute.
+
 ## Run with Docker Compose
 
 ```bash

@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: saarify
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/status
+    envVars:
+      - key: MAX_UPLOAD_MB
+        value: "25"
+      - key: XAI_STT_MODEL
+        value: grok-voice-transcribe-2.0
