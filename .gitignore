@@ -1,0 +1,31 @@
+# Environment
+.env
+.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# Uploaded media & generated private audio
+uploads/
+generated_audio/
+*.mp3
+*.wav
+*.m4a
+*.mp4
+*.ogg
+*.webm
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local editor copies may contain API keys
+.env.txt
+*.env.txt

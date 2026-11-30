@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saarify — Voice-First Summaries</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🎧 Saarify</span>
+      <span class="tagline">Voice-first summaries for India</span>
+    </div>
+    <button id="loadSampleBtn" class="btn btn-secondary" type="button">
+      Try Sample Demo
+    </button>
+  </header>
+
+  <main class="container">
+    <!-- Provider Status Banner -->
+    <section id="statusBanner" class="card status-card" aria-live="polite">
+      <div class="status-row">
+        <span><strong>xAI Audio STT:</strong> <span id="xaiStatus">Checking...</span></span>
+          <span><strong>Sarvam STT/TTS:</strong> <span id="sarvamStatus">Checking...</span></span>
+        <span><strong>Gemini:</strong> <span id="geminiStatus">Checking...</span></span>
+        <span><strong>Wispr Voice:</strong> <span id="wisprStatus">Checking...</span></span>
+      </div>
+      <div id="setupAlert" class="alert hidden"></div>
+    </section>
+
+    <!-- Step 1: Input Choice -->
+    <section class="card">
+      <h2>1. Add Content to Summarize</h2>
+      <div class="tabs" role="tablist">
+        <button id="tabPaste" class="tab active" type="button" role="tab">Paste Text / Transcript</button>
+        <button id="tabUpload" class="tab" type="button" role="tab">Upload Audio / Video</button>
+      </div>
+
+      <div id="panelPaste" class="panel">
+        <textarea id="transcriptInput" rows="6" placeholder="Paste an article, notes, or a video transcript here..."></textarea>
+      </div>
+
+      <div id="panelUpload" class="panel hidden">
+        <div class="upload-box">
+          <input id="mediaFileInput" type="file" accept="audio/*,video/*" />
+          <label for="mediaLanguage">Spoken Language (optional):</label>
+          <select id="mediaLanguage">
+            <option value="">Auto-detect</option>
+            <option value="hi-IN">Hindi (hi-IN)</option>
+            <option value="en-IN">Indian English (en-IN)</option>
+            <option value="ta-IN">Tamil (ta-IN)</option>
+            <option value="te-IN">Telugu (te-IN)</option>
+            <option value="bn-IN">Bengali (bn-IN)</option>
+            <option value="mr-IN">Marathi (mr-IN)</option>
+          </select>
+          <button id="transcribeBtn" class="btn btn-primary" type="button">Transcribe Audio / Video</button>
+            <p class="muted small">xAI transcribes supported audio files (including Hindi and English). Video files and other Indian languages use Sarvam when configured.</p>
+        </div>
+        <p id="transcribeStatus" class="muted"></p>
+      </div>
+
+      <p class="notice">
+        <strong>Note on Video URLs:</strong> Pasting a video URL (e.g., YouTube) is not supported in this prototype unless a reliable, legal transcript source is available. Please paste the transcript or upload the audio/video file.
+      </p>
+    </section>
+
+    <!-- Step 2: Voice or Text Instructions -->
+    <section class="card">
+      <h2>2. How Should We Summarize It?</h2>
+      <p class="muted">Speak or type your instructions (e.g., <em>"Explain this in simple Hinglish in two minutes, focusing on the main points."</em>)</p>
+      <div class="instruction-row">
+        <input id="instructionInput" type="text" placeholder="Type or speak your summary instructions..." />
+        <button id="voiceInstructBtn" class="btn btn-voice" type="button">🎤 Speak</button>
+      </div>
+      <p id="voiceModeNote" class="muted small"></p>
+
+      <div class="actions-row">
+        <button id="summarizeBtn" class="btn btn-primary" type="button">Generate Summary</button>
+      </div>
+    </section>
+
+    <!-- Step 3: Edit Summary & Listen -->
+    <section class="card">
+      <div class="summary-header">
+        <h2>3. Summary &amp; Audio</h2>
+        <span id="sampleBadge" class="badge hidden">SAMPLE DATA (Not live AI)</span>
+      </div>
+      <textarea id="summaryOutput" rows="7" placeholder="Your generated summary will appear here. You can edit it before generating audio."></textarea>
+
+      <div class="tts-controls">
+        <label>
+          Language:
+          <select id="ttsLanguage">
+            <option value="hi-IN">Hindi / Hinglish (hi-IN)</option>
+            <option value="en-IN">Indian English (en-IN)</option>
+            <option value="ta-IN">Tamil (ta-IN)</option>
+            <option value="te-IN">Telugu (te-IN)</option>
+            <option value="bn-IN">Bengali (bn-IN)</option>
+            <option value="mr-IN">Marathi (mr-IN)</option>
+          </select>
+        </label>
+        <label>
+          Voice:
+          <select id="ttsSpeaker">
+            <option value="anushka">Anushka</option>
+            <option value="abhilash">Abhilash</option>
+            <option value="manisha">Manisha</option>
+            <option value="vidya">Vidya</option>
+            <option value="arya">Arya</option>
+            <option value="karun">Karun</option>
+          </select>
+        </label>
+        <button id="generateAudioBtn" class="btn btn-primary" type="button">🔊 Generate Audio</button>
+      </div>
+
+      <div class="player-bar">
+        <button id="playBtn" class="btn btn-secondary" type="button" disabled>▶ Play</button>
+        <button id="pauseBtn" class="btn btn-secondary" type="button" disabled>⏸ Pause</button>
+        <button id="resumeBtn" class="btn btn-secondary" type="button" disabled>⏯ Resume</button>
+        <button id="replayBtn" class="btn btn-secondary" type="button" disabled>↺ Replay</button>
+        <a id="downloadLink" class="btn btn-secondary disabled" download="saarify-summary.wav">⬇ Download</a>
+      </div>
+      <audio id="audioPlayer" class="hidden"></audio>
+      <p id="audioStatus" class="muted small"></p>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
