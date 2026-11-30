@@ -43,4 +43,3 @@ class Settings(BaseSettings):
         return bool(self.wispr_api_key.strip())
 
 settings = Settings()
-
